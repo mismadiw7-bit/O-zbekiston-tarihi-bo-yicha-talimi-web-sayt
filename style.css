@@ -1,0 +1,80 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --blue: #0b3d91;
+  --gold: #e0a526;
+  --dark: #10223f;
+  --light: #f5f7fb;
+}
+body { font-family: "Segoe UI", Arial, sans-serif; color: #223; line-height: 1.6; }
+
+.navbar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 6%; background: var(--dark);
+  box-shadow: 0 2px 10px rgba(0,0,0,.3);
+}
+.logo { color: var(--gold); font-weight: 700; font-size: 20px; text-decoration: none; }
+.navbar nav a { color: #fff; margin-left: 22px; text-decoration: none; font-size: 15px; transition: color .2s; }
+.navbar nav a:hover { color: var(--gold); }
+
+.hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 40px;
+  padding: 70px 6%; color: #fff;
+  background: linear-gradient(135deg, #0b3d91, #10223f);
+}
+.hero-text { flex: 1; }
+.badge { display: inline-block; background: var(--gold); color: #000; padding: 4px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.hero h1 { font-size: 46px; margin: 16px 0; line-height: 1.2; }
+.hero h1 span { color: var(--gold); }
+.hero p { max-width: 520px; opacity: .9; }
+.btn {
+  display: inline-block; margin-top: 24px; padding: 13px 28px;
+  background: var(--gold); color: #000; font-weight: 700;
+  border-radius: 30px; text-decoration: none; transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(224,165,38,.5); }
+.hero-img { flex: 1; max-width: 520px; width: 100%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,.4); }
+
+.stats { display: flex; justify-content: space-around; flex-wrap: wrap; background: #fff; padding: 30px 6%; box-shadow: 0 4px 20px rgba(0,0,0,.08); }
+.stats div { text-align: center; padding: 10px 20px; }
+.stats b { display: block; font-size: 34px; color: var(--blue); }
+.stats span { color: #667; font-size: 14px; }
+
+.section { padding: 70px 6%; }
+.section.alt { background: var(--light); }
+.section h2 { text-align: center; font-size: 34px; color: var(--dark); margin-bottom: 40px; }
+.section h2::after { content: ""; display: block; width: 70px; height: 4px; background: var(--gold); margin: 10px auto 0; border-radius: 4px; }
+
+.timeline { max-width: 800px; margin: auto; border-left: 4px solid var(--gold); padding-left: 30px; }
+.t-item { position: relative; background: #fff; padding: 18px 22px; margin-bottom: 24px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+.t-item::before { content: ""; position: absolute; left: -41px; top: 24px; width: 18px; height: 18px; background: var(--blue); border: 4px solid var(--gold); border-radius: 50%; }
+.t-item h3 { color: var(--blue); }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 28px; }
+.card { background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,.1); transition: transform .3s; }
+.card:hover { transform: translateY(-8px); }
+.card img { width: 100%; height: 210px; object-fit: cover; display: block; }
+.card-body { padding: 20px; }
+.card-body h3 { color: var(--blue); margin-bottom: 8px; }
+
+.people { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; }
+.person { text-align: center; padding: 30px 20px; border-radius: 16px; background: linear-gradient(160deg, #fff, #eef2fb); box-shadow: 0 4px 16px rgba(0,0,0,.08); transition: transform .3s; }
+.person:hover { transform: scale(1.05); }
+.person span { font-size: 48px; }
+.person h3 { margin: 10px 0 4px; color: var(--blue); }
+
+.quiz { max-width: 560px; margin: auto; background: #fff; padding: 30px; border-radius: 16px; box-shadow: 0 6px 20px rgba(0,0,0,.1); text-align: center; }
+.q { font-size: 20px; font-weight: 600; margin-bottom: 18px; }
+.quiz button { display: block; width: 100%; margin: 10px 0; padding: 12px; font-size: 16px; border: 2px solid var(--blue); background: #fff; color: var(--blue); border-radius: 10px; cursor: pointer; transition: .2s; }
+.quiz button:hover { background: var(--blue); color: #fff; }
+#natija { margin-top: 14px; font-size: 22px; font-weight: 700; color: var(--gold); }
+
+footer { background: var(--dark); color: #cbd; text-align: center; padding: 24px; }
+
+@media (max-width: 800px) {
+  .hero { flex-direction: column; text-align: center; padding: 50px 6%; }
+  .hero h1 { font-size: 32px; }
+  .navbar { flex-direction: column; gap: 8px; }
+  .navbar nav a { margin: 0 8px; }
+}

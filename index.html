@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O‘zbekiston tarixi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#bosh" class="logo">🏛️ O‘zbekiston tarixi</a>
+    <nav>
+      <a href="#bosh">Bosh sahifa</a>
+      <a href="#davrlar">Davrlar</a>
+      <a href="#obidalar">Obidalar</a>
+      <a href="#allomalar">Allomalar</a>
+      <a href="#test">Test</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="bosh">
+    <div class="hero-text">
+      <p class="badge">Ta'limiy web-sayt</p>
+      <h1>Ming yillik tarix <span>sahifalari</span></h1>
+      <p>Buyuk Ipak yo‘li, Temuriylar davri, ulug‘ allomalar va mustaqillik yillari haqida qiziqarli ma'lumotlar.</p>
+      <a href="#davrlar" class="btn">O‘rganishni boshlash</a>
+    </div>
+    <img src="images/registon.svg" alt="Registon maydoni" class="hero-img">
+  </section>
+
+  <section class="stats">
+    <div><b>2500+</b><span>yillik tarix</span></div>
+    <div><b>1991</b><span>mustaqillik yili</span></div>
+    <div><b>5</b><span>UNESCO shaharlari</span></div>
+    <div><b>1</b><span>Buyuk Ipak yo‘li</span></div>
+  </section>
+
+  <section class="section" id="davrlar">
+    <h2>Tarixiy davrlar</h2>
+    <div class="timeline">
+      <div class="t-item"><h3>Qadimgi davr</h3><p>Baqtriya, Sug‘diyona va Xorazm davlatlari. Afrosiyob va Buyuk Ipak yo‘li shaharlari rivojlandi.</p></div>
+      <div class="t-item"><h3>O‘rta asrlar</h3><p>Islom madaniyati va fan gullab-yashnadi. Al-Xorazmiy, Ibn Sino, Beruniy kabi allomalar yetishdi.</p></div>
+      <div class="t-item"><h3>Temuriylar davri</h3><p>Amir Temur (1336–1405) davlat qurdi, Samarqand poytaxt bo‘ldi. Ulug‘bek davrida ilm-fan yuksaldi.</p></div>
+      <div class="t-item"><h3>Xonliklar davri</h3><p>Buxoro amirligi, Xiva va Qo‘qon xonliklari. Keyinchalik Rossiya imperiyasi tarkibiga kirdi.</p></div>
+      <div class="t-item"><h3>Mustaqillik</h3><p>1991-yil 1-sentabrda O‘zbekiston mustaqilligi e'lon qilindi.</p></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="obidalar">
+    <h2>Tarixiy obidalar</h2>
+    <div class="cards">
+      <article class="card">
+        <img src="images/registon.svg" alt="Registon">
+        <div class="card-body"><h3>Registon, Samarqand</h3><p>Uch madrasadan iborat mashhur ansambl: Ulug‘bek, Sherdor va Tillakori.</p></div>
+      </article>
+      <article class="card">
+        <img src="images/xiva.svg" alt="Xiva">
+        <div class="card-body"><h3>Ichan Qal'a, Xiva</h3><p>1990-yilda UNESCO Butunjahon merosi ro‘yxatiga kiritilgan qadimiy shahar.</p></div>
+      </article>
+      <article class="card">
+        <img src="images/rasadxona.svg" alt="Ulug‘bek rasadxonasi">
+        <div class="card-body"><h3>Ulug‘bek rasadxonasi</h3><p>XV asrda qurilgan, yulduzlar xaritasi shu yerda tuzilgan.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="allomalar">
+    <h2>Ulug‘ allomalar</h2>
+    <div class="people">
+      <div class="person"><span>📐</span><h3>Al-Xorazmiy</h3><p>Algebra fanining asoschisi.</p></div>
+      <div class="person"><span>⚕️</span><h3>Ibn Sino</h3><p>"Tib qonunlari" muallifi.</p></div>
+      <div class="person"><span>🔭</span><h3>Mirzo Ulug‘bek</h3><p>Astronom va hukmdor.</p></div>
+      <div class="person"><span>📜</span><h3>Alisher Navoiy</h3><p>Buyuk shoir va mutafakkir.</p></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="test">
+    <h2>Bilimingizni sinang</h2>
+    <div class="quiz">
+      <p class="q" id="savol"></p>
+      <div id="javoblar"></div>
+      <p id="natija"></p>
+    </div>
+  </section>
+
+  <footer>© 2026 O‘zbekiston tarixi — ta'limiy loyiha</footer>
+
+  <script>
+    const savollar = [
+      { q: "O‘zbekiston mustaqilligi qaysi yili e'lon qilingan?", a: ["1990", "1991", "1992"], t: 1 },
+      { q: "Registon maydoni qaysi shaharda joylashgan?", a: ["Buxoro", "Xiva", "Samarqand"], t: 2 },
+      { q: "Algebra fanining asoschisi kim?", a: ["Al-Xorazmiy", "Navoiy", "Bobur"], t: 0 }
+    ];
+    let i = 0, ball = 0;
+    const savolEl = document.getElementById("savol");
+    const javobEl = document.getElementById("javoblar");
+    const natijaEl = document.getElementById("natija");
+
+    function korsat() {
+      if (i >= savollar.length) {
+        savolEl.textContent = "Test tugadi!";
+        javobEl.innerHTML = "";
+        natijaEl.textContent = "Natija: " + ball + " / " + savollar.length;
+        return;
+      }
+      const s = savollar[i];
+      savolEl.textContent = (i + 1) + ". " + s.q;
+      javobEl.innerHTML = "";
+      s.a.forEach((matn, k) => {
+        const b = document.createElement("button");
+        b.textContent = matn;
+        b.onclick = () => { if (k === s.t) ball++; i++; korsat(); };
+        javobEl.appendChild(b);
+      });
+    }
+    korsat();
+  </script>
+</body>
+</html>
